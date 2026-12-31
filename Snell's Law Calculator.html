@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Snell's Law Calculator</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #080808;
+            color: #ffffff;
+        }
+
+        .calculator-container {
+            width: 100%;
+            padding: 25px 15px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .calculator-card {
+            width: min(90%, 650px);
+            padding: 40px 35px;
+            background: #151515;
+            border: 1px solid #303030;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .calculator-card h1 {
+            margin-bottom: 12px;
+            text-align: center;
+            font-size: 27px;
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+
+        .subtitle {
+            margin-bottom: 30px;
+            text-align: center;
+            font-size: 14px;
+            color: #999999;
+            line-height: 1.5;
+        }
+
+        .input-group {
+            margin-bottom: 22px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 15px;
+            color: #dddddd;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 14px;
+            background: #202020;
+            border: 1px solid #383838;
+            border-radius: 9px;
+            outline: none;
+            color: #ffffff;
+            font-size: 16px;
+            transition: border-color 0.2s, background 0.2s;
+        }
+
+        .input-group input:focus {
+            border-color: #777777;
+            background: #252525;
+        }
+
+        .input-group input::placeholder {
+            color: #666666;
+        }
+
+        .calculate-button {
+            width: 100%;
+            padding: 15px;
+            margin-top: 5px;
+            background: #ffffff;
+            color: #111111;
+            border: none;
+            border-radius: 9px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .calculate-button:hover {
+            background: #cccccc;
+        }
+
+        .calculate-button:active {
+            transform: scale(0.98);
+        }
+
+        .result-box {
+            display: none;
+            margin-top: 28px;
+            padding: 22px;
+            background: #202020;
+            border: 1px solid #383838;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .result-box h2 {
+            margin-bottom: 15px;
+            font-size: 17px;
+            font-weight: 500;
+            color: #aaaaaa;
+        }
+
+        .result-angle {
+            margin-bottom: 12px;
+            font-size: clamp(35px, 8vw, 55px);
+            font-weight: bold;
+            font-variant-numeric: tabular-nums;
+            color: #ffffff;
+        }
+
+        .result-status {
+            font-size: 14px;
+            color: #aaaaaa;
+            line-height: 1.5;
+        }
+
+        .formula-box {
+            margin-top: 25px;
+            padding: 17px;
+            background: #101010;
+            border: 1px solid #303030;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .formula-box h3 {
+            margin-bottom: 12px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #999999;
+        }
+
+        .formula {
+            font-family: "Courier New", monospace;
+            font-size: 17px;
+            color: #ffffff;
+            letter-spacing: 1px;
+        }
+
+        .error-message {
+            display: none;
+            margin-top: 15px;
+            color: #ff7777;
+            font-size: 14px;
+            text-align: center;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 500px) {
+            .calculator-card {
+                width: 100%;
+                padding: 30px 20px;
+            }
+
+            .calculator-card h1 {
+                font-size: 23px;
+            }
+
+            .subtitle {
+                font-size: 13px;
+            }
+
+            .formula {
+                font-size: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="calculator-container">
+        <div class="calculator-card">
+
+            <h1>Snell's Law Calculator</h1>
+
+            <p class="subtitle">
+                Calculate the angle of refraction between two optical media.
+            </p>
+
+            <div class="input-group">
+                <label for="n1">Refractive Index of Medium 1 (n₁)</label>
+                <input
+                    type="number"
+                    id="n1"
+                    placeholder="e.g. 1.00"
+                    min="0.000001"
+                    step="any"
+                >
+            </div>
+
+            <div class="input-group">
+                <label for="n2">Refractive Index of Medium 2 (n₂)</label>
+                <input
+                    type="number"
+                    id="n2"
+                    placeholder="e.g. 1.50"
+                    min="0.000001"
+                    step="any"
+                >
+            </div>
+
+            <div class="input-group">
+                <label for="angle">Angle of Incidence (degrees)</label>
+                <input
+                    type="number"
+                    id="angle"
+                    placeholder="e.g. 45"
+                    min="0"
+                    max="90"
+                    step="any"
+                >
+            </div>
+
+            <button class="calculate-button" id="calculateButton">
+                Calculate Refraction
+            </button>
+
+            <div class="error-message" id="errorMessage"></div>
+
+            <div class="result-box" id="resultBox">
+                <h2>Angle of Refraction</h2>
+
+                <div class="result-angle" id="resultAngle">0°</div>
+
+                <p class="result-status" id="resultStatus"></p>
+            </div>
+
+            <div class="formula-box">
+                <h3>Snell's Law</h3>
+
+                <div class="formula">
+                    n₁ sin θ₁ = n₂ sin θ₂
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        const n1Input = document.getElementById("n1");
+        const n2Input = document.getElementById("n2");
+        const angleInput = document.getElementById("angle");
+
+        const calculateButton = document.getElementById("calculateButton");
+        const resultBox = document.getElementById("resultBox");
+        const resultAngle = document.getElementById("resultAngle");
+        const resultStatus = document.getElementById("resultStatus");
+        const errorMessage = document.getElementById("errorMessage");
+
+        function showError(message) {
+            errorMessage.textContent = message;
+            errorMessage.style.display = "block";
+            resultBox.style.display = "none";
+        }
+
+        function calculateRefraction() {
+            const n1 = Number(n1Input.value);
+            const n2 = Number(n2Input.value);
+            const angle = Number(angleInput.value);
+
+            errorMessage.style.display = "none";
+            resultBox.style.display = "none";
+
+            if (
+                n1Input.value.trim() === "" ||
+                n2Input.value.trim() === "" ||
+                angleInput.value.trim() === ""
+            ) {
+                showError("Please enter all three values.");
+                return;
+            }
+
+            if (
+                !Number.isFinite(n1) ||
+                !Number.isFinite(n2) ||
+                !Number.isFinite(angle) ||
+                n1 <= 0 ||
+                n2 <= 0
+            ) {
+                showError("Refractive indices must be positive numbers.");
+                return;
+            }
+
+            if (angle < 0 || angle > 90) {
+                showError("The angle of incidence must be between 0° and 90°.");
+                return;
+            }
+
+            const radians = angle * Math.PI / 180;
+
+            const sinTheta2 = (n1 / n2) * Math.sin(radians);
+
+            if (sinTheta2 > 1 + 1e-12) {
+                const criticalAngle = Math.asin(n2 / n1) * 180 / Math.PI;
+
+                resultAngle.textContent = "TIR";
+
+                resultStatus.textContent =
+                    "Total internal reflection occurs. " +
+                    "No refracted ray enters the second medium. " +
+                    "Critical angle: " + criticalAngle.toFixed(2) + "°.";
+
+            } else {
+                const correctedSine = Math.max(0, Math.min(1, sinTheta2));
+
+                const refractedAngle =
+                    Math.asin(correctedSine) * 180 / Math.PI;
+
+                resultAngle.textContent = refractedAngle.toFixed(2) + "°";
+
+                if (Math.abs(refractedAngle - angle) < 1e-10) {
+                    resultStatus.textContent =
+                        "The ray passes through without changing direction.";
+                } else if (n2 > n1) {
+                    resultStatus.textContent =
+                        "The ray bends towards the normal as it enters " +
+                        "the optically denser medium.";
+                } else {
+                    resultStatus.textContent =
+                        "The ray bends away from the normal as it enters " +
+                        "the optically rarer medium.";
+                }
+            }
+
+            resultBox.style.display = "block";
+        }
+
+        calculateButton.addEventListener("click", calculateRefraction);
+
+        [n1Input, n2Input, angleInput].forEach(input => {
+            input.addEventListener("keydown", event => {
+                if (event.key === "Enter") {
+                    calculateRefraction();
+                }
+            });
+        });
+    </script>
+
+</body>
+
+</html>
